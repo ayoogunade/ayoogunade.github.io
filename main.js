@@ -77,9 +77,10 @@
     items.forEach(el => {
       const why = el.querySelector('.why');
       const text = why.dataset[`why${key[0].toUpperCase()}${key.slice(1)}`];
-      if (!animate || reduce) { why.textContent = text; return; }
+      if (!animate || reduce) { clearTimeout(why._swap); why.textContent = text; return; }
       why.classList.add('swap');
-      setTimeout(() => { why.textContent = text; why.classList.remove('swap'); }, 220);
+      clearTimeout(why._swap);
+      why._swap = setTimeout(() => { why.textContent = text; why.classList.remove('swap'); }, 220);
     });
 
     if (!animate || reduce) return;
@@ -126,6 +127,9 @@
         body: new FormData(form),
       });
       if (!res.ok) throw new Error(res.status);
+      /* FormSubmit answers 200 with success "false" when it refuses a message (e.g. before activation) */
+      const data = await res.json().catch(() => ({}));
+      if (String(data.success) === 'false') throw new Error(data.message);
       form.reset();
       status.textContent = 'Sent. I will get back to you soon.';
     } catch {
