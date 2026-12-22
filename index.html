@@ -8,7 +8,9 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Load the font CSS without blocking first paint; the text already falls back with display=swap -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap"></noscript>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -32,20 +34,20 @@
     </div>
     <div class="col col-wide"></div>
     <div class="col" style="--off:-20px">
-      <a class="frame" href="#studymax" tabindex="-1"><img src="website_images/work/studymax-dashboard.webp" width="1200" height="750" alt=""><span class="tag t1">StudyMax</span></a>
-      <a class="frame" href="#studibudi" tabindex="-1"><img src="website_images/work/studibudi-components.webp" width="1200" height="854" alt=""><span class="tag t4">Studi-Budi</span></a>
-      <a class="frame" href="#agrilink" tabindex="-1"><img src="website_images/work/agrilink-listing_detail.webp" width="352" height="760" alt=""><span class="tag t3">AgriLink</span></a>
+      <a class="frame" href="#studymax" tabindex="-1"><img src="website_images/work/studymax-dashboard.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag t1">StudyMax</span></a>
+      <a class="frame" href="#studibudi" tabindex="-1"><img src="website_images/work/studibudi-components.webp" width="1200" height="854" alt="" loading="lazy"><span class="tag t4">Studi-Budi</span></a>
+      <a class="frame" href="#agrilink" tabindex="-1"><img src="website_images/work/agrilink-listing_detail.webp" width="352" height="760" alt="" loading="lazy"><span class="tag t3">AgriLink</span></a>
     </div>
     <div class="col" style="--off:-70px">
-      <a class="frame" href="#studibudi" tabindex="-1"><img src="website_images/work/studibudi-home.webp" width="1200" height="750" alt=""><span class="tag t1">Studi-Budi</span></a>
-      <a class="frame" href="#calendue" tabindex="-1"><img src="website_images/work/calendue-callie.webp" width="351" height="760" alt=""><span class="tag t2">CalenDue</span></a>
-      <a class="frame" href="#bettertransit" tabindex="-1"><img src="website_images/work/transit-pinned.webp" width="352" height="760" alt=""><span class="tag t4">BetterTransit</span></a>
-      <a class="frame" href="#calendue" tabindex="-1"><img src="website_images/work/calendue-calendar.webp" width="351" height="760" alt=""><span class="tag t3">CalenDue</span></a>
+      <a class="frame" href="#studibudi" tabindex="-1"><img src="website_images/work/studibudi-home.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag t1">Studi-Budi</span></a>
+      <a class="frame" href="#calendue" tabindex="-1"><img src="website_images/work/calendue-callie.webp" width="351" height="760" alt="" loading="lazy"><span class="tag t2">CalenDue</span></a>
+      <a class="frame" href="#bettertransit" tabindex="-1"><img src="website_images/work/transit-pinned.webp" width="352" height="760" alt="" loading="lazy"><span class="tag t4">BetterTransit</span></a>
+      <a class="frame" href="#calendue" tabindex="-1"><img src="website_images/work/calendue-calendar.webp" width="351" height="760" alt="" loading="lazy"><span class="tag t3">CalenDue</span></a>
     </div>
   </div>
 
   <div class="cell">
-    <img class="cell-photo" src="website_images/work/ayo-hero.webp" width="828" height="660" alt="Ayo Ogunade in a navy suit, smiling">
+    <img class="cell-photo" src="website_images/work/ayo-hero.webp" width="828" height="660" alt="Ayo Ogunade in a navy suit, smiling" fetchpriority="high">
     <div class="cell-text">
       <h1 class="wordmark">Ayo <span>Ogunade</span></h1>
       <p class="cell-line">I build apps for the people around me, from my church to my bus stop.</p>
@@ -361,9 +363,9 @@
     </ul>
     <p class="group">Community</p>
     <ul class="rows">
-      <li><img class="logo" src="website_images/NSBE.png" alt="" width="16" height="16"><span class="name">National Society of Black Engineers</span><span class="val">Member</span></li>
-      <li><img class="logo" src="website_images/AIT.png" alt="" width="16" height="16"><span class="name">Sankofatech Achievers in Technology</span><span class="val">Program</span></li>
-      <li><img class="logo" src="website_images/Uniting_The_Prairies.png" alt="" width="16" height="16"><span class="name">Uniting the Prairies Tech</span><span class="val">Conference</span></li>
+      <li><img class="logo" src="website_images/NSBE.png" alt="" width="16" height="16" loading="lazy"><span class="name">National Society of Black Engineers</span><span class="val">Member</span></li>
+      <li><img class="logo" src="website_images/AIT.png" alt="" width="16" height="16" loading="lazy"><span class="name">Sankofatech Achievers in Technology</span><span class="val">Program</span></li>
+      <li><img class="logo" src="website_images/Uniting_The_Prairies.png" alt="" width="16" height="16" loading="lazy"><span class="name">Uniting the Prairies Tech</span><span class="val">Conference</span></li>
       <li><span class="dot"></span><span class="name">Computer Science Student Society</span><span class="val">Event Director</span></li>
     </ul>
   </div>
