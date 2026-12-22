@@ -8,6 +8,7 @@
   --accent: #2456d6;
   --accent-deep: #1b44ad;
   --accent-ink: #ffffff;
+  --ink-soft: #bdbbb3;              /* muted text on ink panels */
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -107,13 +108,13 @@ a:hover { color: var(--accent); }
 /* The portrait takes whatever height the name and links leave */
 .cell-photo { flex: 1 1 0; min-height: 160px; width: calc(100% - 24px); margin: 12px 12px 0; border-radius: 14px; object-fit: cover; object-position: 45% 25%; }
 .cell-text { flex: none; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; }
-.wordmark {
+.wordmark, .t-mark p {
   font-size: var(--step-display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.88;
   white-space: nowrap;
 }
 .wordmark span { display: block; }
 .cell-line { margin-top: 24px; font-size: var(--step-lead); line-height: 1.2; letter-spacing: -0.02em; max-width: 24ch; }
-.cell-facts { margin-top: 12px; font-size: var(--step-small); color: #bdbbb3; }
+.cell-facts { margin-top: 12px; font-size: var(--step-small); color: var(--ink-soft); }
 .cell .btn { margin-top: 28px; }
 .cell-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: var(--step-small); font-weight: 600; }
 .cell-links a:hover { color: #9db6ff; }
@@ -196,7 +197,7 @@ a:hover { color: var(--accent); }
   background: var(--ink) !important; color: var(--bg);
 }
 .card-frame span:first-child { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.card-frame span:last-child { font-size: var(--step-small); color: #bdbbb3; }
+.card-frame span:last-child { font-size: var(--step-small); color: var(--ink-soft); }
 
 @media (hover: hover) {
   .projects:hover .project:not(:hover) .strip { opacity: .4; }
@@ -208,8 +209,8 @@ a:hover { color: var(--accent); }
   margin-top: 14px;
 }
 .caption h3 { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.kind { font-size: var(--step-small); color: var(--muted); }
-.year { font-size: var(--step-small); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.kind, .year { font-size: var(--step-small); color: var(--muted); }
+.year { text-align: right; font-variant-numeric: tabular-nums; }
 
 .body {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px;
@@ -313,7 +314,6 @@ a:hover { color: var(--accent); }
 .t-mail { grid-column: 10 / 13; }
 .t-mail .mail { font-size: var(--step-body); font-weight: 600; overflow-wrap: anywhere; }
 .t-mark { grid-column: 1 / 9; min-height: 320px; background: var(--ink); color: var(--bg); justify-content: center; align-items: center; overflow: hidden; }
-.t-mark p { font-size: var(--step-display); font-weight: 800; letter-spacing: -0.05em; line-height: .88; white-space: nowrap; }
 .t-go { grid-column: 9 / 13; min-height: 320px; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background-color .25s; }
 .t-go span { font-size: var(--step-lead); font-weight: 800; letter-spacing: -0.03em; }
 .t-go svg { align-self: flex-end; transition: transform .35s var(--ease); }
@@ -326,7 +326,7 @@ a:hover { color: var(--accent); }
   .about-text, .about-photo, .facts, .list:first-child, .list:last-child, .contact-say, .form { grid-column: 1; }
   .facts { order: 2; flex-direction: row; flex-wrap: wrap; gap: 16px 24px; padding-top: 28px; }
   .statement { font-size: 1.3125rem; }
-  .about-photo { grid-column: 1; order: -1; margin-bottom: 28px; max-width: 420px; }
+  .about-photo { order: -1; margin-bottom: 28px; max-width: 420px; }
   .lists { padding-top: 128px; row-gap: 64px; }
   .rows li { min-height: 44px; }
   .contact { padding-top: 128px; padding-bottom: 96px; }
@@ -336,8 +336,7 @@ a:hover { color: var(--accent); }
   .t-mark { grid-column: 1 / -1; order: -2; min-height: 160px; }
   .t-mark p { font-size: 14vw; }
   .t-go { grid-column: 1 / -1; order: -1; min-height: 140px; }
-  .t-nav, .t-mail { grid-column: span 1; }
-  .t-time, .t-state { grid-column: span 1; }
+  .t-nav, .t-mail, .t-time, .t-state { grid-column: span 1; }
 }
 @media (max-width: 480px) {
   .form { grid-template-columns: 1fr; }

@@ -1,17 +1,19 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Every staggered entrance reads its delay from --d */
+  const delay = (el, s) => el.style.setProperty('--d', `${s}s`);
 
   /* Hero: open the frames column by column, then the text cell */
   const hero = document.querySelector('.hero');
-  hero.querySelectorAll('.col').forEach((col, c) => {
-    col.querySelectorAll('.frame img').forEach((img, r) => img.style.setProperty('--d', `${c * 0.08 + r * 0.12}s`));
+  const cols = [...hero.querySelectorAll('.col')];
+  cols.forEach((col, c) => {
+    col.querySelectorAll('.frame img').forEach((img, r) => delay(img, c * 0.08 + r * 0.12));
   });
-  hero.querySelector('.cell-photo').style.setProperty('--d', '0.2s');
-  [...hero.querySelector('.cell-text').children].forEach((el, i) => el.style.setProperty('--d', `${0.35 + i * 0.07}s`));
+  delay(hero.querySelector('.cell-photo'), 0.2);
+  [...hero.querySelector('.cell-text').children].forEach((el, i) => delay(el, 0.35 + i * 0.07));
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
 
   /* Hero columns drift at different speeds as the page scrolls */
-  const cols = [...hero.querySelectorAll('.col')];
   const speeds = [0.10, -0.06, 0.04, -0.09, 0.07];
   if (!reduce && matchMedia('(min-width: 720px)').matches) {
     let ticking = false;
@@ -37,7 +39,7 @@
       : [...group.children];
     parts.forEach((el, i) => {
       el.dataset.reveal = '';
-      el.style.setProperty('--d', `${Math.min(i, 10) * 0.075}s`);
+      delay(el, Math.min(i, 10) * 0.075);
     });
   });
   const io = new IntersectionObserver(entries => {
@@ -56,6 +58,7 @@
   }
 
   /* Sorting: the same twelve projects, re-ordered by what mattered */
+  const work = document.getElementById('work');
   const list = document.getElementById('projects');
   const note = document.getElementById('sort-note');
   const buttons = [...document.querySelectorAll('.sort')];
@@ -97,8 +100,7 @@
     const url = new URL(location.href);
     b.dataset.sort === 'strongest' ? url.searchParams.delete('sort') : url.searchParams.set('sort', b.dataset.sort);
     history.replaceState(null, '', url);
-    const top = document.getElementById('work').getBoundingClientRect().top;
-    if (top < -40) document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    if (work.getBoundingClientRect().top < -40) work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
   const initial = new URLSearchParams(location.search).get('sort');
   if (initial && notes[initial]) sortBy(initial, false);
