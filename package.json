@@ -1,0 +1,8 @@
+{
+  "name": "ayoogunade.github.io",
+  "private": true,
+  "description": "Static portfolio site. No build step; tests use node:test with no dependencies.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
