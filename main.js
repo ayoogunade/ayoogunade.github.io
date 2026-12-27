@@ -15,15 +15,18 @@
   const speeds = [0.10, -0.06, 0.04, -0.09, 0.07];
   if (!reduce && matchMedia('(min-width: 720px)').matches) {
     let ticking = false;
+    const drift = () => {
+      const y = Math.min(scrollY, innerHeight);
+      cols.forEach((col, i) => { col.style.transform = `translateY(${y * speeds[i]}px)`; });
+      ticking = false;
+    };
     addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(scrollY, innerHeight);
-        cols.forEach((col, i) => { col.style.transform = `translateY(${y * speeds[i]}px)`; });
-        ticking = false;
-      });
+      requestAnimationFrame(drift);
     }, { passive: true });
+    /* A reload can restore a scrolled page without a scroll event; start where it already is */
+    drift();
   }
 
   /* Section entrances: heading, then text, then pictures, staggered */
@@ -101,7 +104,8 @@
     if (top < -40) document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
   const initial = new URLSearchParams(location.search).get('sort');
-  if (initial && notes[initial]) sortBy(initial, false);
+  /* Only our own keys: ?sort=constructor would otherwise match Object.prototype */
+  if (initial && Object.hasOwn(notes, initial)) sortBy(initial, false);
 
   /* Saskatoon time, which never changes for daylight saving */
   const clock = document.getElementById('clock');
