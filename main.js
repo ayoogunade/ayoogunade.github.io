@@ -83,10 +83,12 @@
     });
 
     if (!animate || reduce) return;
+    /* Read every new position before writing any class, so layout runs once rather than once per project */
+    const after = new Map(items.map(el => [el, el.getBoundingClientRect().top]));
     items.forEach(el => {
       el.classList.add('in');
       el.querySelectorAll('[data-reveal]').forEach(p => p.classList.add('in'));
-      const dy = before.get(el) - el.getBoundingClientRect().top;
+      const dy = before.get(el) - after.get(el);
       if (!dy) return;
       el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
     });

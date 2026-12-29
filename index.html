@@ -8,7 +8,10 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- The font stylesheet loads without blocking first paint; system-ui shows until it arrives -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -45,7 +48,7 @@
   </div>
 
   <div class="cell">
-    <img class="cell-photo" src="website_images/work/ayo-hero.webp" width="828" height="660" alt="Ayo Ogunade in a navy suit, smiling">
+    <img class="cell-photo" src="website_images/work/ayo-hero.webp" width="828" height="660" alt="Ayo Ogunade in a navy suit, smiling" fetchpriority="high">
     <div class="cell-text">
       <h1 class="wordmark">Ayo <span>Ogunade</span></h1>
       <p class="cell-line">I build apps for the people around me, from my church to my bus stop.</p>
