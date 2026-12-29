@@ -13,6 +13,7 @@
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- Hero: the whole first screen is a contact sheet of the work, with one text cell -->
 <header class="hero" id="top">
@@ -61,7 +62,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- Work: one strip per project, re-ordered by the rail -->
 <section class="work" id="work" aria-labelledby="work-title">
@@ -81,7 +82,7 @@
   <ol class="projects" id="projects">
 
     <li class="project" id="calendue" data-strongest="1" data-learned="1" data-proud="1" data-built="6">
-      <div class="strip" tabindex="0" aria-label="CalenDue screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="CalenDue screenshots">
         <img class="w" src="website_images/work/calendue-devices.webp" width="1200" height="750" alt="CalenDue's home screen on a laptop and its events list on a phone" loading="lazy">
         <video class="clip" src="website_images/work/calendue-phone.mp4" poster="website_images/work/calendue-phone-poster.webp" width="406" height="720" muted loop playsinline preload="none" aria-label="Thirty-second film of CalenDue on a phone"></video>
         <img src="website_images/work/calendue-review.webp" width="351" height="760" alt="Reviewing seven items CalenDue found in a CMPT 214 outline" loading="lazy">
@@ -105,7 +106,7 @@
     </li>
 
     <li class="project" id="agrilink" data-strongest="2" data-learned="2" data-proud="3" data-built="8">
-      <div class="strip" tabindex="0" aria-label="AgriLink screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="AgriLink screenshots">
         <img src="website_images/work/agrilink-welcome.webp" width="352" height="760" alt="AgriLink's welcome screen: Trade farm produce without middlemen" loading="lazy">
         <img src="website_images/work/agrilink-browse.webp" width="352" height="760" alt="Browsing verified produce listings from farmers in Kaduna" loading="lazy">
         <img src="website_images/work/agrilink-listing_detail.webp" width="352" height="760" alt="A soybean listing: 120 tonnes in Zaria, Kaduna, with the seller's details" loading="lazy">
@@ -130,7 +131,7 @@
     </li>
 
     <li class="project" id="studymax" data-strongest="3" data-learned="4" data-proud="5" data-built="9">
-      <div class="strip" tabindex="0" aria-label="StudyMax screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="StudyMax screenshots">
         <img class="w" src="website_images/work/studymax-landing.webp" width="1200" height="750" alt="StudyMax landing page with Max the owl in a growing tree" loading="lazy">
         <img class="w" src="website_images/work/studymax-dashboard.webp" width="1200" height="750" alt="Dashboard for a sample student: one course away from the Social Computing specialization" loading="lazy">
         <img class="w" src="website_images/work/studymax-plan.webp" width="1200" height="750" alt="The degree drawn as a tree of courses, term by term" loading="lazy">
@@ -152,7 +153,7 @@
     </li>
 
     <li class="project" id="kw2d" data-strongest="4" data-learned="8" data-proud="4" data-built="12">
-      <div class="strip" tabindex="0" aria-label="KW2D screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="KW2D screenshots">
         <img class="w" src="website_images/work/kw2d-home.webp" width="1200" height="750" alt="KW2D's home page: Know What 2 Do, Drop 01, the Meisai Collection" loading="lazy">
         <img class="w" src="website_images/work/kw2d-product.webp" width="1200" height="750" alt="The Meisai Collection hoodie product page" loading="lazy">
         <img src="website_images/work/kw2d-CatalogIMG3a.webp" width="355" height="760" alt="Lookbook photograph of the grey hoodie" loading="lazy">
@@ -175,7 +176,7 @@
     </li>
 
     <li class="project" id="praisecount" data-strongest="5" data-learned="6" data-proud="2" data-built="10">
-      <div class="strip" tabindex="0" aria-label="PraiseCount screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="PraiseCount screenshots">
         <img src="website_images/work/praise-checkin.webp" width="352" height="760" alt="Check-in screen: Are you a member?" loading="lazy">
         <img src="website_images/work/praise-recognised.webp" width="352" height="760" alt="A recognised phone offering the people in its household" loading="lazy">
         <img src="website_images/work/praise-family.webp" width="352" height="760" alt="Welcome back, David, with family members to check in too" loading="lazy">
@@ -198,7 +199,7 @@
     </li>
 
     <li class="project" id="bettertransit" data-strongest="6" data-learned="3" data-proud="6" data-built="13">
-      <div class="strip" tabindex="0" aria-label="BetterTransit screenshots">
+      <div class="strip" role="group" tabindex="0" aria-label="BetterTransit screenshots">
         <img src="website_images/work/transit-pinned.webp" width="352" height="760" alt="Pinned stops and routes with live countdowns for Saskatoon buses" loading="lazy">
         <img src="website_images/work/transit-map.webp" width="352" height="760" alt="Live map of every Saskatoon Transit bus by route and direction" loading="lazy">
       </div>
@@ -218,7 +219,7 @@
     </li>
 
     <li class="project" id="studibudi" data-strongest="7" data-learned="7" data-proud="7" data-built="11">
-      <div class="strip" tabindex="0" aria-label="Studi-Budi screenshots and diagrams">
+      <div class="strip" role="group" tabindex="0" aria-label="Studi-Budi screenshots and diagrams">
         <img class="w" src="website_images/work/studibudi-home.webp" width="1200" height="750" alt="Studi-Budi landing page: Classmates, not strangers" loading="lazy">
         <img class="w" src="website_images/work/studibudi-components.webp" width="1200" height="854" alt="Component diagram of Studi-Budi's three tiers" loading="lazy">
         <img class="w" src="website_images/work/studibudi-activity.webp" width="1137" height="760" alt="Activity diagram for searching and joining a study group" loading="lazy">
@@ -239,7 +240,7 @@
     </li>
 
     <li class="project small" id="csss" data-strongest="8" data-learned="11" data-proud="9" data-built="7">
-      <div class="strip" tabindex="0" aria-label="CSSS Email Sender">
+      <div class="strip">
         <div class="card-frame"><span>CSSS Mailer</span><span>17 emails in one run</span></div>
       </div>
       <div class="caption"><h3>CSSS Email Sender</h3><span class="kind">Python automation</span><span class="year">2025</span></div>
@@ -254,7 +255,7 @@
     </li>
 
     <li class="project small" id="granted" data-strongest="9" data-learned="5" data-proud="8" data-built="4">
-      <div class="strip" tabindex="0" aria-label="GRANTED screenshot">
+      <div class="strip">
         <img class="w" src="website_images/work/granted.webp" width="1200" height="639" alt="GRANTED's website, the grant platform where I interned" loading="lazy">
       </div>
       <div class="caption"><h3>AI blogging platform</h3><span class="kind">Internship at GRANTED</span><span class="year">2025</span></div>
@@ -269,7 +270,7 @@
     </li>
 
     <li class="project small" id="resumai" data-strongest="10" data-learned="12" data-proud="11" data-built="5">
-      <div class="strip" tabindex="0" aria-label="ResumA.I screenshot">
+      <div class="strip">
         <img class="w" src="website_images/work/resumai.webp" width="1200" height="648" alt="ResumA.I's upload page" loading="lazy">
       </div>
       <div class="caption"><h3>ResumA.I</h3><span class="kind">Resume tailoring with Gemini</span><span class="year">2025</span></div>
@@ -284,7 +285,7 @@
     </li>
 
     <li class="project small" id="ayotalksmusic" data-strongest="11" data-learned="13" data-proud="10" data-built="1">
-      <div class="strip" tabindex="0" aria-label="AyoTalksMusic screenshot">
+      <div class="strip">
         <img class="w" src="website_images/work/ayotalksmusic.webp" width="1200" height="648" alt="AyoTalksMusic: 327 albums reviewed" loading="lazy">
       </div>
       <div class="caption"><h3>AyoTalksMusic</h3><span class="kind">My album reviews</span><span class="year">2024</span></div>
@@ -299,7 +300,7 @@
     </li>
 
     <li class="project small" id="ayozon" data-strongest="12" data-learned="9" data-proud="12" data-built="3">
-      <div class="strip" tabindex="0" aria-label="AyoZon">
+      <div class="strip">
         <div class="card-frame"><span>AyoZon</span><span>Flask services behind a Next.js store</span></div>
       </div>
       <div class="caption"><h3>AyoZon</h3><span class="kind">E-commerce, microservices</span><span class="year">2025</span></div>
@@ -314,7 +315,7 @@
     </li>
 
     <li class="project small" id="collab" data-strongest="13" data-learned="10" data-proud="13" data-built="2">
-      <div class="strip" tabindex="0" aria-label="Collab Text Editor">
+      <div class="strip">
         <div class="card-frame"><span>Collab Editor</span><span>Several cursors, one document</span></div>
       </div>
       <div class="caption"><h3>Collab Text Editor</h3><span class="kind">Real-time editing</span><span class="year">2024</span></div>
@@ -355,11 +356,11 @@
       <li><span class="dot" style="--c:#14a38b"></span><span class="name">Software engineering intern, GRANTED<small>AI blogging platform; 40% faster editorial workflow.</small></span><span class="val">Summer 2025</span></li>
       <li><span class="dot" style="--c:#841617"></span><span class="name">Database project coordinator, University of Oklahoma<small>5,000+ volunteers across 200+ sites; registration 25% faster.</small></span><span class="val">2023–24</span></li>
     </ul>
-    <p class="group">Education</p>
+    <h3 class="group">Education</h3>
     <ul class="rows">
       <li><span class="dot" style="--c:#0f6b3a"></span><span class="name">B.Sc. Honours Computer Science, University of Saskatchewan</span><span class="val">Expected 2029</span></li>
     </ul>
-    <p class="group">Community</p>
+    <h3 class="group">Community</h3>
     <ul class="rows">
       <li><img class="logo" src="website_images/NSBE.png" alt="" width="16" height="16"><span class="name">National Society of Black Engineers</span><span class="val">Member</span></li>
       <li><img class="logo" src="website_images/AIT.png" alt="" width="16" height="16"><span class="name">Sankofatech Achievers in Technology</span><span class="val">Program</span></li>
@@ -369,13 +370,13 @@
   </div>
   <div class="list">
     <h2 class="section-title">Toolkit</h2>
-    <p class="group first">Languages</p>
+    <h3 class="group first">Languages</h3>
     <ul class="rows">
       <li><span class="dot"></span><span class="name">TypeScript, JavaScript</span><span class="val">Daily</span></li>
       <li><span class="dot"></span><span class="name">Python, SQL</span><span class="val">Often</span></li>
       <li><span class="dot"></span><span class="name">C, C++, Java, C#</span><span class="val">Coursework</span></li>
     </ul>
-    <p class="group">Building</p>
+    <h3 class="group">Building</h3>
     <ul class="rows">
       <li><span class="dot"></span><span class="name">Next.js, React, Tailwind</span><span class="val">Web</span></li>
       <li><span class="dot"></span><span class="name">Expo, React Native, Capacitor</span><span class="val">Mobile</span></li>
